@@ -1,0 +1,43 @@
+============================================
+  DISK FIX STEPS (Updated 6:50 PM)
+============================================
+
+The pod ran out of disk space. Need to increase container disk.
+
+STEP 1 - Go to RunPod dashboard (console.runpod.io)
+       - Click on your pod
+       - Click "Stop" (if not already stopped)
+       - Click the three dots menu or "Edit Pod"
+       - Change Container Disk to 50 GB
+       - Click Save, then Start
+
+STEP 2 - Wait for pod to start, then SSH back in from your laptop:
+ssh root@<POD_IP> -p <POD_PORT> -i ~/.ssh/id_ed25519
+
+NOTE: The IP/port may change after restart!
+Check the RunPod Connect tab for the new SSH address.
+
+STEP 3 - Clean pip cache and reinstall:
+source /opt/conda/etc/profile.d/conda.sh && conda activate gr00t
+pip cache purge
+pip install torch==2.7.1 torchvision==0.22.1
+
+STEP 4 - Install flash-attn from pre-built wheel:
+pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.7cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+
+STEP 5 - Install GR00T:
+cd /workspace/Isaac-GR00T
+pip install -e ".[finetune]" --no-build-isolation
+
+STEP 6 - Install extras:
+pip install tyro jsonlines wandb
+
+STEP 7 - Copy wrapper and start training:
+cp /workspace/launch_finetune_ffmpeg.py /workspace/Isaac-GR00T/
+export HF_TOKEN="hf_xxx"   # your HuggingFace token (do NOT commit a real token)
+
+python3 -c "from huggingface_hub import snapshot_download; snapshot_download('nvidia/GR00T-N1.7-3B', local_dir='/workspace/gr00t_n17_base')"
+
+python3 gr00t/data/stats.py --dataset-path /workspace/openarm_groot_v21 --embodiment-tag NEW_EMBODIMENT --modality-config-path /workspace/openarm_config.py
+
+python3 launch_finetune_ffmpeg.py --base-model-path /workspace/gr00t_n17_base --dataset-path /workspace/openarm_groot_v21 --embodiment-tag new_embodiment --modality-config-path /workspace/openarm_config.py --output-dir /workspace/outputs/openarm_n17 --experiment-name openarm_pickup_v1 --max-steps 2000 --global-batch-size 32 --save-steps 500 --save-total-limit 3 --learning-rate 1e-4 --num-gpus 1 --tune-llm false --tune-visual false --tune-projector true --tune-diffusion-model true --dataloader-num-workers 4 --use-wandb false

@@ -1,0 +1,65 @@
+{
+  "codebase_version": "3.0",
+  "robot_type": "openarm_follower",
+  "total_episodes": 50,
+  "total_frames": 31767,
+  "fps": 30,
+  "features": {
+    "observation.state": {
+      "dtype": "float32",
+      "shape": [
+        8
+      ],
+      "names": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "gripper"
+      ]
+    },
+    "action": {
+      "dtype": "float32",
+      "shape": [
+        8
+      ],
+      "names": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "joint6",
+        "joint7",
+        "gripper"
+      ]
+    },
+    "observation.images.head_cam": {
+      "dtype": "image",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": null
+    },
+    "observation.images.wrist_cam": {
+      "dtype": "image",
+      "shape": [
+        480,
+        640,
+        3
+      ],
+      "names": null
+    }
+  },
+  "total_tasks": 1,
+  "chunks_size": 1000,
+  "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+  "splits": {
+    "train": "0:50"
+  }
+}

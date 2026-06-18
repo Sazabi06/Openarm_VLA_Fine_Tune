@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Model checkpoints (too large for GitHub)
+checkpoints/
+*.ckpt
+*.safetensors
+*.bin
+
+# Data (too large for GitHub)
+*.parquet
+*.mp4
+*.h264
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,29 @@
+# SmolVLA configuration for OpenArm
+# Agent-C2 (Vision/VLA) — Phase 3, Task 3.3
+
+vla_inference_node:
+  ros__parameters:
+    # Model selection (swap with zero code changes)
+    policy_type: "smolvla"           # smolvla | pi0 | pi05
+    model_path: "/home/user/smolvla_finetuned/checkpoints/005000/pretrained_model"  # Fine-tuned checkpoint
+
+    # Hardware
+    device: "cuda"
+    dtype: "bfloat16"
+
+    # Inference
+    inference_hz: 10.0               # SmolVLA: ~10Hz, Pi0: ~5Hz
+    chunk_size: 50                   # Action chunk length
+
+    # Robot
+    side: "right"
+
+    # Debug
+    dry_run: false                   # true = simulate inference (no GPU needed)
+
+vla_action_executor:
+  ros__parameters:
+    side: "right"
+    action_dt: 0.1                   # Time between waypoints in chunk (s)
+    velocity_threshold: 0.1          # rad/s for phase switching
+    enabled: false                   # false = don't send commands to robot (safe dry run)
